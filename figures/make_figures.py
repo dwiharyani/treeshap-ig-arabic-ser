@@ -20,6 +20,7 @@ from theme import *
 import matplotlib, matplotlib.pyplot as plt, matplotlib.patheffects as pe
 from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
 from matplotlib.patches import Patch
+from matplotlib.text import Text
 
 W = 6.84
 CO = ["SAUDI", "YSED", "ERDMA", "KEDAS"]
@@ -156,7 +157,7 @@ def figure3():
     TT = dict(loc="left", fontsize=7.5, fontweight="bold", color=NAVY, pad=5)
     rk = pd.read_csv(RES / "acoustics/treeshap_ranks.csv")
     PAIR = [("SAUDI", "YSED"), ("SAUDI", "ERDMA"), ("SAUDI", "KEDAS"), ("YSED", "ERDMA"), ("YSED", "KEDAS"), ("ERDMA", "KEDAS")]
-    sr = pd.DataFrame(index=[f"{a} – {b}" for a, b in PAIR], columns=EM, dtype=float)
+    sr = pd.DataFrame(index=[f"{a}–{b}" for a, b in PAIR], columns=EM, dtype=float)
     jc = sr.copy()
     for a, b in PAIR:
         for em in EM:
@@ -164,8 +165,8 @@ def figure3():
             y = rk[(rk.corpus == b) & (rk.emotion == em)].set_index("feature")["rank"].loc[x.index]
             A = set(x[x <= 10].index)
             B = set(y[y <= 10].index)
-            sr.loc[f"{a} – {b}", em] = np.corrcoef(x.rank(), y.rank())[0, 1]
-            jc.loc[f"{a} – {b}", em] = len(A & B) / len(A | B)
+            sr.loc[f"{a}–{b}", em] = np.corrcoef(x.rank(), y.rank())[0, 1]
+            jc.loc[f"{a}–{b}", em] = len(A & B) / len(A | B)
     sr7 = rk[rk.emotion == "Angry"].pivot(index="feature", columns="corpus", values="rank").loc[list(RN), CO]
     fig = plt.figure(figsize=(W, 3.75))
     g1 = fig.add_gridspec(1, 2, left=0.128, right=0.992, top=0.945, bottom=0.60, wspace=0.06)
@@ -750,6 +751,12 @@ FIGURES = {
     10: (figure10, "fig_waveform_encoders"),
 }
 
+def show_corpus_name():
+    """The tables use the key ERDMA; figures show the published name ERD-MA."""
+    set_text = Text.set_text
+    Text.set_text = lambda self, s: set_text(self, s.replace("ERDMA", "ERD-MA") if isinstance(s, str) else s)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--only", type=int, nargs="+", choices=FIGURES)
@@ -757,6 +764,7 @@ if __name__ == "__main__":
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     default = dict(plt.rcParams)
+    show_corpus_name()
     for k in a.only or FIGURES:
         draw, name = FIGURES[k]
         plt.rcParams.update(default)

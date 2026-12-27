@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or these results, please cite the paper below."
-title: "Acoustic Evidence Across Arabic Corpora: A TreeSHAP and Integrated Gradients Study of Speech Emotion Recognition"
+title: "Why Do Speech Emotion Explanations Disagree? Separating Explainer, Reference, and Model Effects in TreeSHAP and Integrated Gradients"
 authors:
   - family-names: Haryani
     given-names: Dwi

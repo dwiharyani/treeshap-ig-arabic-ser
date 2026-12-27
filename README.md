@@ -2,11 +2,11 @@
 
 Code and result tables for the paper
 
-> Dwi Haryani and Hamdi A. Al-Jamimi. *Acoustic Evidence Across Arabic Corpora: A TreeSHAP and Integrated Gradients Study of Speech Emotion Recognition.*
+> Dwi Haryani and Hamdi A. Al-Jamimi. *Why Do Speech Emotion Explanations Disagree? Separating Explainer, Reference, and Model Effects in TreeSHAP and Integrated Gradients.*
 
 King Fahd University of Petroleum & Minerals (KFUPM) and SDAIA-KFUPM Joint Research Center for Artificial Intelligence.
 
-Two classifiers are trained on four Arabic corpora (SAUDI, YSED, ERDMA, KEDAS) and explained on the same recordings: CatBoost on 88 eGeMAPS descriptors with TreeSHAP, and XLS-R 300M with a linear layer on the waveform with Integrated Gradients (IG).
+Two classifiers are trained on four Arabic corpora (SAUDI, YSED, ERD-MA, KEDAS) and explained on the same recordings: CatBoost on 88 eGeMAPS descriptors with TreeSHAP, and XLS-R 300M with a linear layer on the waveform with Integrated Gradients (IG).
 
 | Question | Result |
 |---|---|
@@ -51,7 +51,7 @@ pip install -r requirements.txt
 WORK=/path/to/work bash code/run_all.sh /path/to/corpora
 ```
 
-`/path/to/corpora` holds one folder per corpus (`SAUDI`, `YSED`, `ERDMA`, `KEDAS`) with the WAV files under their published names. The script lists every command and can be started again after an interruption.
+`/path/to/corpora` holds one folder per corpus (`SAUDI`, `YSED`, `ERDMA`, `KEDAS`) with the WAV files under their published names. ERD-MA is written `ERDMA` in the code and tables. The script lists every command and can be started again after an interruption.
 
 ## Data and evaluation
 
@@ -61,23 +61,23 @@ The repository contains no audio, no file names and no speaker attributes. The c
 |---|---|
 | SAUDI | Aljuhani et al. (2021), doi:10.1109/ACCESS.2021.3110992 |
 | YSED | Derhem et al. (2025), doi:10.1016/j.dib.2025.112233 |
-| ERDMA | Ouali and El Garouani (2025), doi:10.1016/j.dib.2025.112005 |
+| ERD-MA | Ouali and El Garouani (2025), doi:10.1016/j.dib.2025.112005 |
 | KEDAS | Belhadj et al. (2022), doi:10.1109/ISNIB57382.2022.10075694; distributed by the Linguistic Data Consortium |
 
 **`data/recordings.csv`** lists the 6,660 recordings.
 
 | Column | Meaning |
 |---|---|
-| `recording` | first 16 characters of the SHA-256 of the prepared 16 kHz audio file. `prepare_recordings.py` finds the ID for anyone who has the corpus. `-2` marks the second copy of 33 identical ERDMA files |
+| `recording` | first 16 characters of the SHA-256 of the prepared 16 kHz audio file. `prepare_recordings.py` finds the ID for anyone who has the corpus. `-2` marks the second copy of 33 identical ERD-MA files |
 | `partition` | development or test partition of RQ1, RQ2 and RQ4 |
 | `fold` | fold of RQ3; -1 for second copies, which are left out |
-| `speaker` | anonymous code in random order. For SAUDI, which has no speaker information, it stands for the source clip. Two groups of ERDMA files have no speaker label |
+| `speaker` | anonymous code in random order. For SAUDI, which has no speaker information, it stands for the source clip. Two groups of ERD-MA files have no speaker label |
 
 **Separation of training and test data.**
 
 - No audio file occurs in both partitions. The 33 pairs of identical files all lie in the development partition.
 - The partitions of RQ1, RQ2 and RQ4 were drawn by utterance. Every test recording with a speaker label comes from a speaker who also occurs in the development partition (`results/concept_match/speaker_overlap.csv`). The accuracies on this partition therefore do not describe unseen speakers.
-- The folds of RQ3 keep all recordings of a speaker, or of a SAUDI source clip, together. Scores, maps and scaling are fitted without the test fold. `results/performance/macro_f1.csv` gives the accuracy in both settings.
+- The folds of RQ3 keep all recordings of a speaker, or of a SAUDI source clip, together. Scores, maps and scaling are fitted without the test fold. `results/performance/macro_f1.csv` gives the accuracy in both settings. Its XLS-R scores come from a refitted classifier that reproduces 999 of the 1,000 test predictions in `test_predictions.csv`; for YSED this gives 0.840 instead of the 0.835 in the paper.
 - Tree numbers and other CatBoost settings were selected by cross-validation inside the development partition. They are also used for the folds of RQ3, whose test folds contain development recordings.
 
 ## Notes on reproduction
