@@ -1,0 +1,66 @@
+{
+ "completeness_steps32": {
+  "recordings": 1000,
+  "complete": 36,
+  "median_error": 2.8911577548722343,
+  "largest_error": 57.44641512500417
+ },
+ "completeness_adaptive": {
+  "recordings": 1000,
+  "complete": 998,
+  "median_error": 0.00032733561513698106,
+  "largest_error": 0.21794087614749458
+ },
+ "match_steps32": {
+  "match": {
+   "observed": 0.1927710843373494,
+   "null_mean": 0.19574939759036142,
+   "null_sd": 0.009400746392713733,
+   "p": 0.7908104594770261
+  },
+  "shared_top_two": {
+   "observed": 0.4598393574297189,
+   "null_mean": 0.4501257781124498,
+   "null_sd": 0.0059674989386332465,
+   "p": 0.1071446427678616
+  },
+  "rank_correlation": {
+   "observed": -0.09497991967871486,
+   "null_mean": -0.09976734939759037,
+   "null_sd": 0.011634389115607803,
+   "p": 0.6834658267086645
+  },
+  "recordings": 996,
+  "matches": 192,
+  "detectable_points": 2.6337131093826796
+ },
+ "match_adaptive": {
+  "match": {
+   "observed": 0.19779116465863453,
+   "null_mean": 0.1986785642570281,
+   "null_sd": 0.009597995975644284,
+   "p": 0.9585520723963802
+  },
+  "shared_top_two": {
+   "observed": 0.46184738955823296,
+   "null_mean": 0.45609636044176716,
+   "null_sd": 0.00602595086982357,
+   "p": 0.3638318084095795
+  },
+  "rank_correlation": {
+   "observed": -0.0891566265060241,
+   "null_mean": -0.09560950803212852,
+   "null_sd": 0.011866199473805626,
+   "p": 0.5856207189640518
+  },
+  "recordings": 996,
+  "matches": 197,
+  "detectable_points": 2.6889745525365027
+ },
+ "match_beyond_repairing": {
+  "points": -0.0934905975494067,
+  "ci_low": -2.2951124838271975,
+  "ci_high": 2.20585418629992,
+  "speakers": 501
+ }
+}

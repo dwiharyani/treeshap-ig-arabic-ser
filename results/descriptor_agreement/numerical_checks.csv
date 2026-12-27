@@ -1,0 +1,81 @@
+model,corpus,map,reference,check,median,max
+CatBoost and XLS-R,ERDMA,CatBoost classifier,mean,"largest completeness error, IG and Shapley",1.4210854715202004e-14,1.554312234475219e-14
+CatBoost and XLS-R,ERDMA,CatBoost classifier,set,"largest completeness error, IG and Shapley",1.5987211554602254e-14,1.6875389974302383e-14
+CatBoost and XLS-R,ERDMA,large network,mean,IG median relative completeness error,0.0010940226493403,0.0021709371358156
+CatBoost and XLS-R,ERDMA,large network,set,IG median relative completeness error,0.0016457903839181501,0.0026133836945518
+CatBoost and XLS-R,ERDMA,medium network,mean,IG median relative completeness error,8.218853326980025e-05,0.0001787659275578
+CatBoost and XLS-R,ERDMA,medium network,set,IG median relative completeness error,9.421324102731887e-05,0.0001589004314155
+CatBoost and XLS-R,ERDMA,small network,mean,IG median relative completeness error,0.00010183948324992169,0.0001939022913575
+CatBoost and XLS-R,ERDMA,small network,set,IG median relative completeness error,0.00011037368312825,0.000180291957804
+CatBoost and XLS-R,KEDAS,CatBoost classifier,mean,"largest completeness error, IG and Shapley",2.220446049250313e-14,2.3092638912203256e-14
+CatBoost and XLS-R,KEDAS,CatBoost classifier,set,"largest completeness error, IG and Shapley",2.930988785010413e-14,3.108624468950438e-14
+CatBoost and XLS-R,KEDAS,large network,mean,IG median relative completeness error,0.0013940643984824,0.0017867542337626
+CatBoost and XLS-R,KEDAS,large network,set,IG median relative completeness error,0.0018632115097716,0.0023828842677176
+CatBoost and XLS-R,KEDAS,medium network,mean,IG median relative completeness error,0.00010124901018564999,0.0001262925070477
+CatBoost and XLS-R,KEDAS,medium network,set,IG median relative completeness error,0.0001033894859574,0.0001249739652848
+CatBoost and XLS-R,KEDAS,small network,mean,IG median relative completeness error,0.00012270016304674998,0.0001493783929618
+CatBoost and XLS-R,KEDAS,small network,set,IG median relative completeness error,0.00011889197958220001,0.0001481579456594
+CatBoost and XLS-R,SAUDI,CatBoost classifier,mean,"largest completeness error, IG and Shapley",2.664535259100376e-15,3.9968028886505635e-15
+CatBoost and XLS-R,SAUDI,CatBoost classifier,set,"largest completeness error, IG and Shapley",3.3306690738754696e-15,3.9968028886505635e-15
+CatBoost and XLS-R,SAUDI,large network,mean,IG median relative completeness error,0.00151591288158665,0.0040243524126708
+CatBoost and XLS-R,SAUDI,large network,set,IG median relative completeness error,0.0016479067271575,0.0022418685257434
+CatBoost and XLS-R,SAUDI,medium network,mean,IG median relative completeness error,8.634309051558375e-05,0.0002514060761313
+CatBoost and XLS-R,SAUDI,medium network,set,IG median relative completeness error,9.073471483134199e-05,0.0001400516775902
+CatBoost and XLS-R,SAUDI,small network,mean,IG median relative completeness error,0.000111776353151,0.0002617239661049
+CatBoost and XLS-R,SAUDI,small network,set,IG median relative completeness error,0.0001087490763893,0.0001561384633532
+CatBoost and XLS-R,YSED,CatBoost classifier,mean,"largest completeness error, IG and Shapley",1.4210854715202004e-14,1.7763568394002505e-14
+CatBoost and XLS-R,YSED,CatBoost classifier,set,"largest completeness error, IG and Shapley",1.9539925233402755e-14,2.1316282072803012e-14
+CatBoost and XLS-R,YSED,large network,mean,IG median relative completeness error,0.00099981034873045,0.0016544001409783
+CatBoost and XLS-R,YSED,large network,set,IG median relative completeness error,0.0015458740817847999,0.0021922183223068
+CatBoost and XLS-R,YSED,medium network,mean,IG median relative completeness error,9.325107384938747e-05,0.0001281866425415
+CatBoost and XLS-R,YSED,medium network,set,IG median relative completeness error,9.767749725142494e-05,0.000131633321871
+CatBoost and XLS-R,YSED,small network,mean,IG median relative completeness error,0.000100949404441,0.0001609398168511
+CatBoost and XLS-R,YSED,small network,set,IG median relative completeness error,0.00010795160778795,0.000175982080691
+HuBERT,ERDMA,large network,mean,IG median relative completeness error,0.0018006085883825501,0.0028280196711421
+HuBERT,ERDMA,large network,set,IG median relative completeness error,0.0023931073374114497,0.0028582155937328
+HuBERT,ERDMA,medium network,mean,IG median relative completeness error,0.0001385322248097,0.0002162593009416
+HuBERT,ERDMA,medium network,set,IG median relative completeness error,0.00013775354454985,0.0001771869865478
+HuBERT,ERDMA,small network,mean,IG median relative completeness error,0.0001536617710371,0.0002295607700943
+HuBERT,ERDMA,small network,set,IG median relative completeness error,0.0001550683555251,0.0001868789404397
+HuBERT,KEDAS,large network,mean,IG median relative completeness error,0.0017607015324756,0.001963275950402
+HuBERT,KEDAS,large network,set,IG median relative completeness error,0.00219099893001835,0.002367005101405
+HuBERT,KEDAS,medium network,mean,IG median relative completeness error,0.00010269535778205,0.0001105437986552
+HuBERT,KEDAS,medium network,set,IG median relative completeness error,0.0001040616170939,0.000120399196021
+HuBERT,KEDAS,small network,mean,IG median relative completeness error,0.000146810831211,0.0001673307560849
+HuBERT,KEDAS,small network,set,IG median relative completeness error,0.00013501045395965,0.0001435982194379
+HuBERT,SAUDI,large network,mean,IG median relative completeness error,0.00187567935790865,0.0038188975304365
+HuBERT,SAUDI,large network,set,IG median relative completeness error,0.0019182840478606,0.0023725004866719
+HuBERT,SAUDI,medium network,mean,IG median relative completeness error,0.00011885759522550001,0.0002213404222857
+HuBERT,SAUDI,medium network,set,IG median relative completeness error,0.00010931833094215,0.0001410946206306
+HuBERT,SAUDI,small network,mean,IG median relative completeness error,0.00014779678167535,0.0002663139312062
+HuBERT,SAUDI,small network,set,IG median relative completeness error,0.0001339786467724,0.0001708012932795
+HuBERT,YSED,large network,mean,IG median relative completeness error,0.001503873092588,0.0021932758390903
+HuBERT,YSED,large network,set,IG median relative completeness error,0.00201920809922735,0.0023998022079467
+HuBERT,YSED,medium network,mean,IG median relative completeness error,0.00012563371274149998,0.0001842124765971
+HuBERT,YSED,medium network,set,IG median relative completeness error,0.0001258099382539,0.0001542880272609
+HuBERT,YSED,small network,mean,IG median relative completeness error,0.00014435777848115,0.0002162780729122
+HuBERT,YSED,small network,set,IG median relative completeness error,0.00014932457270329998,0.0001860106640378
+WavLM,ERDMA,large network,mean,IG median relative completeness error,0.0016456330777145502,0.0024700795765966
+WavLM,ERDMA,large network,set,IG median relative completeness error,0.0022866057115606,0.0029296755092218
+WavLM,ERDMA,medium network,mean,IG median relative completeness error,0.00012573936692199998,0.0002129371714545
+WavLM,ERDMA,medium network,set,IG median relative completeness error,0.0001267245097551,0.0001649417172302
+WavLM,ERDMA,small network,mean,IG median relative completeness error,0.00014166087930785,0.0002409940207144
+WavLM,ERDMA,small network,set,IG median relative completeness error,0.00015012169751565,0.0001865826998255
+WavLM,KEDAS,large network,mean,IG median relative completeness error,0.0016834117705002,0.0017873102333396
+WavLM,KEDAS,large network,set,IG median relative completeness error,0.0020944892312399497,0.0021789779420942
+WavLM,KEDAS,medium network,mean,IG median relative completeness error,9.823863365454599e-05,0.0001093487080652
+WavLM,KEDAS,medium network,set,IG median relative completeness error,9.676421359472442e-05,0.0001064348180079
+WavLM,KEDAS,small network,mean,IG median relative completeness error,0.0001476224206271,0.0001562563556944
+WavLM,KEDAS,small network,set,IG median relative completeness error,0.00013305468019095,0.0001456075478927
+WavLM,SAUDI,large network,mean,IG median relative completeness error,0.0019346467452122998,0.0039749103598296
+WavLM,SAUDI,large network,set,IG median relative completeness error,0.00194333767285565,0.0023040015948936
+WavLM,SAUDI,medium network,mean,IG median relative completeness error,0.00012798836542055,0.0002118248376064
+WavLM,SAUDI,medium network,set,IG median relative completeness error,0.00010659689542075,0.0001344704141956
+WavLM,SAUDI,small network,mean,IG median relative completeness error,0.0001494346724939,0.0002426985593046
+WavLM,SAUDI,small network,set,IG median relative completeness error,0.0001300875592278,0.0001738256250973
+WavLM,YSED,large network,mean,IG median relative completeness error,0.0014717088779434,0.002270677126944
+WavLM,YSED,large network,set,IG median relative completeness error,0.00190080690663305,0.0022963647497817
+WavLM,YSED,medium network,mean,IG median relative completeness error,0.0001237687756656,0.0001630868355277
+WavLM,YSED,medium network,set,IG median relative completeness error,0.00011816011647165,0.0001592897169757
+WavLM,YSED,small network,mean,IG median relative completeness error,0.00014251466200215,0.0002091945643769
+WavLM,YSED,small network,set,IG median relative completeness error,0.0001455900674045,0.0001998590742005

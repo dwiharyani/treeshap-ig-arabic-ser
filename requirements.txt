@@ -1,0 +1,14 @@
+# check_numbers.py and figures/make_figures.py
+numpy
+pandas
+matplotlib
+
+# complete analysis
+scipy
+scikit-learn
+soundfile
+opensmile
+catboost
+torch
+transformers
+huggingface_hub

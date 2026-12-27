@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the paper below."
+title: "Acoustic Evidence Across Arabic Corpora: A TreeSHAP and Integrated Gradients Study of Speech Emotion Recognition"
+authors:
+  - family-names: Haryani
+    given-names: Dwi
+    affiliation: "King Fahd University of Petroleum & Minerals (KFUPM), Dhahran, Saudi Arabia"
+  - family-names: Al-Jamimi
+    given-names: Hamdi A.
+    affiliation: "King Fahd University of Petroleum & Minerals (KFUPM), Dhahran, Saudi Arabia"
+year: 2026

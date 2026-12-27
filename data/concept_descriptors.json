@@ -1,0 +1,49 @@
+{
+ "Loudness change": [
+  "equivalentSoundLevel_dBp",
+  "loudnessPeaksPerSec",
+  "loudness_sma3_amean",
+  "loudness_sma3_meanFallingSlope",
+  "loudness_sma3_meanRisingSlope",
+  "loudness_sma3_pctlrange0-2",
+  "loudness_sma3_percentile20.0",
+  "loudness_sma3_percentile50.0",
+  "loudness_sma3_percentile80.0",
+  "loudness_sma3_stddevFallingSlope",
+  "loudness_sma3_stddevNorm",
+  "loudness_sma3_stddevRisingSlope"
+ ],
+ "Pitch movement": [
+  "F0semitoneFrom27.5Hz_sma3nz_amean",
+  "F0semitoneFrom27.5Hz_sma3nz_meanFallingSlope",
+  "F0semitoneFrom27.5Hz_sma3nz_meanRisingSlope",
+  "F0semitoneFrom27.5Hz_sma3nz_pctlrange0-2",
+  "F0semitoneFrom27.5Hz_sma3nz_percentile20.0",
+  "F0semitoneFrom27.5Hz_sma3nz_percentile50.0",
+  "F0semitoneFrom27.5Hz_sma3nz_percentile80.0",
+  "F0semitoneFrom27.5Hz_sma3nz_stddevFallingSlope",
+  "F0semitoneFrom27.5Hz_sma3nz_stddevNorm",
+  "F0semitoneFrom27.5Hz_sma3nz_stddevRisingSlope"
+ ],
+ "Spectral change": [
+  "alphaRatioUV_sma3nz_amean",
+  "alphaRatioV_sma3nz_amean",
+  "alphaRatioV_sma3nz_stddevNorm",
+  "hammarbergIndexUV_sma3nz_amean",
+  "hammarbergIndexV_sma3nz_amean",
+  "hammarbergIndexV_sma3nz_stddevNorm",
+  "slopeUV0-500_sma3nz_amean",
+  "slopeUV500-1500_sma3nz_amean",
+  "slopeV0-500_sma3nz_amean",
+  "slopeV0-500_sma3nz_stddevNorm",
+  "slopeV500-1500_sma3nz_amean",
+  "slopeV500-1500_sma3nz_stddevNorm"
+ ],
+ "Voicing transition": [
+  "MeanUnvoicedSegmentLength",
+  "MeanVoicedSegmentLengthSec",
+  "StddevUnvoicedSegmentLength",
+  "StddevVoicedSegmentLengthSec",
+  "VoicedSegmentsPerSec"
+ ]
+}

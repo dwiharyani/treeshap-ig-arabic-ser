@@ -1,0 +1,82 @@
+{
+ "recordings": 996,
+ "ceiling": {
+  "observed": 19.779116465863453,
+  "ceiling": 43.674698795180724,
+  "chance": 19.872607063412858,
+  "kappa": -0.0011667744840193981,
+  "kappa_at_ceiling": 0.2970531157878162
+ },
+ "treeshap_two_halves": {
+  "observed": 41.76706827309237,
+  "null_mean": 36.43861445783133,
+  "excess": 5.3284538152610414,
+  "null_sd": 0.8060816841715406,
+  "p": 0.0001999600079984003,
+  "ceiling": 51.104417670682736,
+  "chance": 36.44594519843585,
+  "kappa": 0.08372594150398031,
+  "kappa_at_ceiling": 0.23064574743523872
+ },
+ "treeshap_half_and_ig": {
+  "observed": 18.97590361445783,
+  "null_mean": 19.410080321285143,
+  "excess": -0.4341767068273106,
+  "null_sd": 0.8915760782862328,
+  "p": 0.6602679464107178
+ },
+ "ig_20_and_10_bins": {
+  "recordings": 996,
+  "observed": 66.36546184738957,
+  "null_mean": 36.87799196787149,
+  "excess": 29.487469879518073,
+  "null_sd": 1.2603157798776916,
+  "p": 0.0001999600079984003
+ },
+ "ig_20_and_30_bins": {
+  "recordings": 975,
+  "observed": 77.94871794871796,
+  "null_mean": 38.92262564102565,
+  "excess": 39.02609230769231,
+  "null_sd": 1.2929447512097725,
+  "p": 0.0001999600079984003
+ },
+ "corpora_weighted_equally": {
+  "observed": 26.155697350327305,
+  "null_mean": 24.51669485521837,
+  "excess": 1.6390024951089335
+ },
+ "event_positions": {
+  "centre_of_ig_mass": 53.83429787861931,
+  "concepts": {
+   "Loudness change": {
+    "mean_bin": 46.6046,
+    "amplitude_percentile": 47.380874999999996,
+    "mean_excess": -0.814841039653649,
+    "negative": 64.3,
+    "correlation_of_bin_and_excess": 0.1589458347676738
+   },
+   "Pitch movement": {
+    "mean_bin": 48.317921686746985,
+    "amplitude_percentile": 61.16849899598393,
+    "mean_excess": 1.3135948078699666,
+    "negative": 46.68674698795181,
+    "correlation_of_bin_and_excess": 0.2236143700801952
+   },
+   "Spectral change": {
+    "mean_bin": 44.8212,
+    "amplitude_percentile": 48.421775,
+    "mean_excess": -3.9755301743188203,
+    "negative": 81.2,
+    "correlation_of_bin_and_excess": 0.15005797242238553
+   },
+   "Voicing transition": {
+    "mean_bin": 50.83745,
+    "amplitude_percentile": 48.838625,
+    "mean_excess": -0.6261328695927556,
+    "negative": 61.6,
+    "correlation_of_bin_and_excess": 0.18674669489150458
+   }
+  }
+ }
+}

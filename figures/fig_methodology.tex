@@ -1,0 +1,111 @@
+% Study design, drawn with TikZ. Needs \usepackage{tikz} and
+% \usetikzlibrary{arrows.meta,calc} in the preamble of main.tex.
+\definecolor{figNavy}{HTML}{173A5E}%
+\definecolor{figSlate}{HTML}{52677E}%
+\definecolor{figLine}{HTML}{BBC9D9}%
+\definecolor{figPink}{HTML}{D989A9}%
+\definecolor{figPinkBg}{HTML}{FBE9F0}%
+\definecolor{figBlue}{HTML}{7FA9E6}%
+\definecolor{figBlueBg}{HTML}{EAF2FC}%
+\definecolor{figLav}{HTML}{AA94C4}%
+\definecolor{figLavBg}{HTML}{F0ECF6}%
+\definecolor{figGreyBg}{HTML}{F5F8FB}%
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  every node/.style={font=\sffamily\fontsize{7.2}{8.8}\selectfont,text=figNavy,inner sep=2pt},
+  frame/.style={dash pattern=on 3pt off 2pt},% dashed frames; delete the pattern for solid lines
+  panel/.style={draw=figSlate,line width=.7pt,rounded corners=3pt,frame},
+  head/.style={anchor=west,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont},
+  sub/.style={anchor=east,text=figSlate},
+  box/.style={draw=figLine,fill=figGreyBg,line width=.7pt,rounded corners=2pt,align=center},
+  pink/.style={box,draw=figPink,fill=figPinkBg},
+  blue/.style={box,draw=figBlue,fill=figBlueBg},
+  lav/.style={box,draw=figLav,fill=figLavBg},
+  plain/.style={box,fill=white},
+  group/.style={plain,draw=figSlate,frame},
+  boxtitle/.style={anchor=north,font=\sffamily\bfseries\fontsize{7.4}{9}\selectfont,align=center},
+  flow/.style={-{Stealth[length=4.5pt,width=4pt]},draw=figSlate,line width=.8pt}]
+
+\begin{scope}[yshift=-.4cm]
+% ---------------------------------------------------------------- A
+\draw[panel] (0,11.65) rectangle (17.4,15.2);
+\node[head] at (.15,14.87) {A. Shared recordings and models};
+\foreach \c/\v/\t/\f/\x in {SAUDI/Saudi dialect/26/172/1.25,YSED/Yemeni dialect/179/{1,188}/3.35,
+                            ERDMA/Moroccan dialect/195/{1,267}/5.45,KEDAS/Modern Standard/600/{4,000}/7.55}
+  \node[box,minimum width=2.0cm,minimum height=1.62cm,inner sep=0pt] at (\x,13.62)
+    {\textbf{\c}\\[1pt]\fontsize{6.8}{8}\selectfont\color{figSlate}\v\\[1pt]test: \t\\folds: \f};
+\node at (4.4,12.52) {\textbf{1,000} test recordings \enspace$\cdot$\enspace \textbf{6,627} in group-disjoint folds};
+\node[text=figSlate] at (4.4,12.08) {Angry \enspace$\cdot$\enspace Happy \enspace$\cdot$\enspace Neutral \enspace$\cdot$\enspace Sad};
+\draw[flow] (8.62,13.45) -- (9.05,13.45);
+% descriptor branch
+\node[pink,minimum width=2.3cm,minimum height=.86cm] (d1) at (10.25,14.05) {88 eGeMAPS\\descriptors};
+\node[pink,minimum width=2.6cm,minimum height=.86cm] (d2) at (13.15,14.05) {CatBoost};
+\node[pink,minimum width=2.3cm,minimum height=.86cm] (d3) at (16.05,14.05) {TreeSHAP};
+\draw[flow] (d1) -- (d2); \draw[flow] (d2) -- (d3);
+% waveform branch
+\node[blue,minimum width=2.3cm,minimum height=.86cm] (w1) at (10.25,12.85) {};
+\node at (10.25,13.09) {Waveform};
+\foreach \i/\h in {-9/.03,-8/.05,-7/.09,-6/.05,-5/.12,-4/.08,-3/.15,-2/.10,-1/.05,0/.13,1/.16,2/.08,3/.12,4/.06,5/.10,6/.04,7/.08,8/.04,9/.02}
+  \draw[figBlue,line width=1.1pt,line cap=round] ($(10.25,12.67)+(\i*.095,-\h)$) -- ++(0,2*\h);
+\node[blue,minimum width=2.6cm,minimum height=.86cm] (w2) at (13.15,12.85) {Frozen XLS-R 300M,\\linear layer};
+\node[blue,minimum width=2.3cm,minimum height=.86cm] (w3) at (16.05,12.85) {Integrated\\Gradients};
+\draw[flow] (w1) -- (w2); \draw[flow] (w2) -- (w3);
+\node[text=figSlate] at (13.15,12.08) {Same recording and same target: score of the true emotion};
+
+% ---------------------------------------------------------------- B
+\draw[flow] (8.7,11.62) -- (8.7,11.18);
+\draw[panel] (0,6.35) rectangle (17.4,11.15);
+\node[head] at (.15,10.82) {B. Matched-recording analysis (RQ1 and RQ2)};
+\node[sub] at (17.25,10.82) {1,000 test recordings};
+\foreach \n/\x/\w in {b1/1.875/3.35,b2/5.7/3.6,b3/10.425/5.15,b4/15.275/3.85}
+  \node[group,minimum width=\w cm,minimum height=3.85cm] (\n) at (\x,8.505) {};
+\foreach \a/\b in {b1/b2,b2/b3,b3/b4} \draw[flow] (\a) -- (\b);
+\node[boxtitle] at (5.7,10.34) {Corpus $\times$ emotion patterns};
+\node[boxtitle] at (1.875,10.34) {Alignment and validation};
+\node[boxtitle] at (10.425,10.34) {Acoustic-concept mapping};
+\node[boxtitle] at (15.275,10.34) {Null-controlled correspondence};
+\node[align=center] at (5.7,9.68) {\textbf{RQ1} How do acoustics and\\TreeSHAP vary?};
+\node[pink,minimum width=1.35cm,minimum height=.76cm] at (4.765,8.9) {Acoustic\\realization};
+\node[pink,minimum width=1.75cm,minimum height=.76cm] at (6.435,8.9) {TreeSHAP\\relevance};
+\node[align=center] at (5.7,8.03) {\textbf{RQ1} How do temporal\\IG patterns vary?};
+\node[blue,minimum width=1.35cm,minimum height=.76cm] at (4.765,7.24) {Temporal\\IG profiles};
+\node[blue,minimum width=1.75cm,minimum height=.76cm] at (6.435,7.24) {IG at acoustic\\events};
+\foreach \t/\y in {Match recordings/9.5,Align true-class logits/8.8,Integrate adaptively/8.1,Verify completeness/7.4}
+  \node[box,minimum width=2.9cm,minimum height=.5cm] at (1.875,\y) {\t};
+\foreach \s/\n/\e/\y in {Loudness/12/Loudness change/9.5,Pitch/10/Pitch movement/8.8,Spectral shape/12/Spectral change/8.1,Voicing/5/Voicing transition/7.4}{
+  \node[pink,minimum width=2.32cm,minimum height=.5cm,inner sep=0pt] (s) at (9.26,\y) {\fontsize{6.8}{8}\selectfont\s\ (\n)};
+  \node[blue,minimum width=2.12cm,minimum height=.5cm,inner sep=0pt] (e) at (11.69,\y) {\fontsize{6.8}{8}\selectfont\e};
+  \draw[figSlate,line width=.8pt] (s) -- (e);}
+\node[text=figSlate] at (10.425,6.86) {descriptor family (size) and IG event};
+\node[align=center] at (15.275,9.68) {\textbf{RQ2} Do both labels match\\more often than by chance?};
+\node[pink,minimum width=1.66cm,minimum height=.76cm] (l1) at (14.375,8.92) {dominant\\family};
+\node[blue,minimum width=1.66cm,minimum height=.76cm] (l2) at (16.175,8.92) {dominant\\event};
+\node[box,minimum width=3.45cm,minimum height=.46cm] (m) at (15.275,8.05) {Match rate, 996 recordings};
+\node[lav,minimum width=3.45cm,minimum height=.76cm] (p) at (15.275,7.14) {Null: recordings re-paired\\within corpus and emotion};
+\draw[flow] (l1.south) -- (l1.south |- m.north); \draw[flow] (l2.south) -- (l2.south |- m.north);
+\draw[flow,{Stealth[length=4.5pt,width=4pt]}-{Stealth[length=4.5pt,width=4pt]}] (m) -- (p);
+\draw[flow] (8.7,6.32) -- (8.7,5.88);
+\end{scope}
+
+% ---------------------------------------------------------------- C
+\draw[panel] (0,0) rectangle (17.4,5.45);
+\node[head] at (.15,5.12) {C. Controlled comparison (RQ3 and RQ4)};
+\node[sub] at (17.25,5.12) {one factor changes at a time};
+\draw[figLine,line width=.6pt] (.25,2.13) -- (17.15,2.13);
+\node[anchor=west,align=left] at (.15,3.55) {\textbf{Same 88 descriptors}\\[1pt]\color{figSlate}6,627 recordings\\[4pt]\color{figNavy}\textbf{RQ3} How much does each\\change cost agreement?};
+\node[box,minimum width=2.6cm,minimum height=1.2cm] (c1) at (5.35,3.55) {Scores of CatBoost\\and of the speech\\encoder classifier};
+\node[pink,minimum width=3.1cm,minimum height=.82cm] (c2) at (9.05,4.15) {Tree maps};
+\node[blue,minimum width=3.1cm,minimum height=.82cm] (c3) at (9.05,2.95) {Network maps\\(three sizes)};
+\node[lav,minimum width=5.9cm,minimum height=2.5cm] (c4) at (14.2,3.55) {};
+\node at (14.2,4.53) {\textbf{IG and Shapley values}, change one of:};
+\foreach \t/\q/\x/\y in {Explainer/IG or Shapley/12.79/3.85,Reference/mean or 32 recordings/15.61/3.85,
+                         Model/CatBoost or encoder/12.79/2.9,Form/trees or network/15.61/2.9}
+  \node[plain,draw=figLav,minimum width=2.7cm,minimum height=.82cm,inner sep=1pt] at (\x,\y) {\textbf{\t}\\\fontsize{6.8}{8}\selectfont\color{figSlate}\q};
+\draw[flow] (c1.east) -- (c2.west); \draw[flow] (c1.east) -- (c3.west);
+\draw[flow] (c2.east) -- (c2.east -| c4.west); \draw[flow] (c3.east) -- (c3.east -| c4.west);
+\node[anchor=west,align=left] at (.15,1.06) {\textbf{Same waveform segments}\\[1pt]\color{figSlate}170 test recordings\\[4pt]\color{figNavy}\textbf{RQ4} Do the explainers\\agree on time segments?};
+\node[blue,minimum width=2.6cm,minimum height=1.2cm] (e1) at (5.35,1.06) {XLS-R, WavLM,\\HuBERT};
+\node[lav,minimum width=3.1cm,minimum height=1.76cm] (e2) at (9.05,1.06) {\textbf{IG and Shapley values}\\on 20 segments, shared\\reference: silence, quiet\\noise, matched noise};
+\node[box,minimum width=5.9cm,minimum height=1.76cm] (e3) at (14.2,1.06) {\textbf{Removal of the top segments}\\[2pt]Score drop for the order of IG, of Shapley\\values, and of frame scores, relative to\\random removal};
+\draw[flow] (e1) -- (e2); \draw[flow] (e2) -- (e3);
+\end{tikzpicture}

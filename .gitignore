@@ -1,0 +1,11 @@
+__pycache__/
+.DS_Store
+figures/out/
+
+# audio, file names of the corpora, models and intermediate results stay local
+work/
+*.wav
+*.npz
+*.cbm
+*.pt
+*.bin
